@@ -45,7 +45,7 @@ work on a branch.
 - `pytest-homeassistant-custom-component` pins the Home Assistant version used
   for development, typing and tests. `tests-beta.yaml` tests weekly against the
   Home Assistant beta.
-- The manifest pins `omnikinverter==1.0.0`; `pyproject.toml` uses the same.
+- Keep the exact `omnikinverter` version in the manifest and `pyproject.toml` in sync.
 
 ## Conventions
 
