@@ -12,7 +12,7 @@ dependencies = ["omnikinverter==2.0.0"]
 dev = [
   "codespell==2.4.2",
   "mypy==2.5.0",
-  "prek==0.5.12",
+  "prek==0.6.2",
   "pylint==4.1.5",
   "pytest-homeassistant-custom-component==0.13.375",
   "ruff==0.17.8",
