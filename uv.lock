@@ -1330,7 +1330,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "omnikinverter", specifier = "==2.0.0" }]
+requires-dist = [{ name = "omnikinverter", specifier = "==3.0.0" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -2051,15 +2051,15 @@ wheels = [
 
 [[package]]
 name = "omnikinverter"
-version = "2.0.0"
+version = "3.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/99/9de7428cdadc2707f31e1838f8b1ef5ddc8c8be6d0ddc5646e8195dd4a1f/omnikinverter-2.0.0.tar.gz", hash = "sha256:4305e259c6fd1e9d894761f1fa37b26790a528d19e1f3a3b1fe010b78d5349bc", size = 13581, upload-time = "2026-10-07T20:08:15.97Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/83/29/ef2a920ff0fcdab714f8faefd755d3ae4adf53bc33fd65d80939a26ae99d/omnikinverter-3.0.0.tar.gz", hash = "sha256:57db7d2f44007ca8a9ede5d47f07542af25b5be84b483112a8b632898642b6aa", size = 14394, upload-time = "2026-12-25T00:33:31.425Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/84/ec/00da8a6aeb5cd55c61086b4168f63e692d77ff120d62f7f5e81ee492a0b7/omnikinverter-2.0.0-py3-none-any.whl", hash = "sha256:bfbf7a125b8fc058b15d9bd858b9f784d36b77a1340ee5608aeb7df76064124e", size = 16002, upload-time = "2026-10-07T20:08:14.81Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/5b/acf3b6b6ae8d0425c96a3eae2967893d30f5e267bc467d711f5bd597b38c/omnikinverter-3.0.0-py3-none-any.whl", hash = "sha256:9d5625b470bffb840abea060df5522adae3b12b6fad42bf820d550eb977210ba", size = 16215, upload-time = "2026-12-25T00:33:30.32Z" },
 ]
 
 [[package]]
