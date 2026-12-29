@@ -8,7 +8,7 @@ from homeassistant.components.sensor import SensorEntityDescription
 from homeassistant.helpers.device_registry import ChildDeviceInfo, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, MANUFACTURER, SERVICE_DEVICE, SERVICE_INVERTER, Service
+from .const import DOMAIN, SERVICE_DEVICE, SERVICE_INVERTER, Service
 from .coordinator import OmnikInverterDataUpdateCoordinator
 
 
@@ -27,29 +27,6 @@ def config_entry_unique_id(serial_number: str, source_type: str) -> str:
 
     """
     return f"{serial_number}_{source_type}"
-
-
-def inverter_device_info(coordinator: OmnikInverterDataUpdateCoordinator) -> DeviceInfo:
-    """Return the device info of the inverter.
-
-    Args:
-        coordinator: The data coordinator holding the inverter data.
-
-    Returns:
-        The device info of the inverter.
-
-    """
-    entry = coordinator.config_entry
-    return DeviceInfo(
-        identifiers={(DOMAIN, f"{entry.entry_id}_{SERVICE_INVERTER}")},
-        name=f"{entry.title} Inverter",
-        manufacturer=MANUFACTURER,
-        # Explicitly clear the service type set by earlier versions.
-        entry_type=None,
-        model=coordinator.data[SERVICE_INVERTER].model,
-        sw_version=coordinator.data[SERVICE_INVERTER].firmware,
-        configuration_url=f"http://{coordinator.data[SERVICE_DEVICE].ip_address}",
-    )
 
 
 class OmnikInverterEntity(CoordinatorEntity[OmnikInverterDataUpdateCoordinator]):
@@ -85,14 +62,17 @@ class OmnikInverterEntity(CoordinatorEntity[OmnikInverterDataUpdateCoordinator])
     def device_info(self) -> DeviceInfo | ChildDeviceInfo:
         """Return information to link this entity with the correct device.
 
-        The Wi-Fi module is registered as a child device of the inverter.
+        The inverter itself is registered when setting up the config entry, the
+        Wi-Fi module is registered as a child device of the inverter.
 
         Returns:
             The device info of the inverter or the Wi-Fi module.
 
         """
         if self.service == SERVICE_INVERTER:
-            return inverter_device_info(self.coordinator)
+            return DeviceInfo(
+                identifiers={(DOMAIN, f"{self.entry_id}_{SERVICE_INVERTER}")}
+            )
         return ChildDeviceInfo(
             identifiers={(DOMAIN, f"{self.entry_id}_{SERVICE_DEVICE}")},
             parent_device_id=self.coordinator.inverter_device_id,
