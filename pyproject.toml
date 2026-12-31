@@ -22,6 +22,9 @@ dev = [
 [tool.uv]
 # This repository is a Home Assistant integration, not a Python package.
 package = false
+# Home Assistant 2026.10 pins Pillow 12.3.0, which has known vulnerabilities.
+# Remove this once the test package uses Home Assistant 2026.12 or newer.
+override-dependencies = ["pillow==13.0.0"]
 
 [tool.mypy]
 # Specify the target platform details in config, so your developers are
