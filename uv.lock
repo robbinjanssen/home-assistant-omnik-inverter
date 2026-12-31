@@ -1312,7 +1312,7 @@ wheels = [
 
 [[package]]
 name = "home-assistant-omnik-inverter"
-version = "4.0.0"
+version = "0.0.0"
 source = { virtual = "." }
 dependencies = [
     { name = "omnikinverter" },
