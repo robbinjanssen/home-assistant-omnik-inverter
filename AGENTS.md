@@ -87,4 +87,4 @@ work on a branch.
   (`zip_release` in `hacs.json`). The version in `manifest.json` and
   `pyproject.toml` stays `0.0.0`.
 - Renovate keeps dependencies up to date and automerges minor and patch
-  updates.
+  updates, and major updates of the development tools.
