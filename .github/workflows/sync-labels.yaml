@@ -24,4 +24,4 @@ jobs:
       - name: Sync labels
         uses: crazy-max/ghaction-github-labeler@v7.0.0
         with:
-          yaml-file: .github/labels.yml
+          files: .github/labels.yml
