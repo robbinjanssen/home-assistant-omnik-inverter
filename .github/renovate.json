@@ -44,6 +44,18 @@
     },
     {
       "matchManagers": [
+        "pep621"
+      ],
+      "matchDepTypes": [
+        "dependency-groups"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": true
+    },
+    {
+      "matchManagers": [
         "github-actions"
       ],
       "addLabels": [
