@@ -10,7 +10,7 @@ dependencies = ["omnikinverter==3.0.0"]
 
 [dependency-groups]
 dev = [
-  "codespell==2.4.2",
+  "codespell==2.4.3",
   "mypy==2.5.0",
   "prek==0.6.2",
   "pylint==4.2.1",
