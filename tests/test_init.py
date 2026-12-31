@@ -197,6 +197,32 @@ async def test_migrate_skips_existing_unique_id(
 
 
 @pytest.mark.usefixtures("mock_omnikinverter")
+async def test_inverter_device(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Test the inverter device is registered without deprecated DeviceInfo use."""
+    mock_config_entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    device = dr.async_get(hass).async_get(
+        mock_config_entry.runtime_data.inverter_device_id
+    )
+    assert isinstance(device, dr.DeviceEntry)
+    assert device.identifiers == {(DOMAIN, "01JABCDEF_inverter")}
+    assert device.name == "Home Inverter"
+    assert device.manufacturer == "Omnik"
+    assert device.model == "omnik2000tl"
+    assert device.sw_version == "V5"
+    assert device.configuration_url == "http://192.168.1.10"
+    # Home Assistant 2026.12 and newer warn when a DeviceInfo is used as a dict.
+    assert "DeviceInfo" not in caplog.text
+
+
+@pytest.mark.usefixtures("mock_omnikinverter")
 async def test_device_entry_type_cleared(
     hass: HomeAssistant, mock_config_entry: MockConfigEntry
 ) -> None:

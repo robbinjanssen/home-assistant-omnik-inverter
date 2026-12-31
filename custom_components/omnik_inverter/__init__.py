@@ -13,11 +13,12 @@ from .const import (
     CONFIGFLOW_MINOR_VERSION,
     DOMAIN,
     LOGGER,
+    MANUFACTURER,
     SERVICE_DEVICE,
     SERVICE_INVERTER,
 )
 from .coordinator import OmnikInverterDataUpdateCoordinator
-from .models import config_entry_unique_id, inverter_device_info
+from .models import config_entry_unique_id
 
 type OmnikInverterConfigEntry = ConfigEntry[OmnikInverterDataUpdateCoordinator]
 
@@ -46,7 +47,15 @@ async def async_setup_entry(
 
     # Register the inverter first, the Wi-Fi module is added as its child device.
     inverter_device = dr.async_get(hass).async_get_or_create(
-        config_entry_id=entry.entry_id, **inverter_device_info(coordinator)
+        config_entry_id=entry.entry_id,
+        identifiers={(DOMAIN, f"{entry.entry_id}_{SERVICE_INVERTER}")},
+        name=f"{entry.title} Inverter",
+        manufacturer=MANUFACTURER,
+        # Explicitly clear the service type set by earlier versions.
+        entry_type=None,
+        model=coordinator.data[SERVICE_INVERTER].model,
+        sw_version=coordinator.data[SERVICE_INVERTER].firmware,
+        configuration_url=f"http://{coordinator.data[SERVICE_DEVICE].ip_address}",
     )
     coordinator.inverter_device_id = inverter_device.id
 
