@@ -46,7 +46,7 @@ Add this integration using HACS by searching for `Omnik Inverter Solar Sensor (N
 ## Manual installation
 
 Create a directory called `omnik_inverter` in the `<config directory>/custom_components/` directory on your Home Assistant instance.
-Install this integration by copying all files in `/custom_components/omnik_inverter/` folder from this repo into the new `<config directory>/custom_components/omnik_inverter/` directory you just created.
+Download `omnik_inverter.zip` from the [latest release](https://github.com/robbinjanssen/home-assistant-omnik-inverter/releases/latest) and extract it into the new `<config directory>/custom_components/omnik_inverter/` directory you just created.
 
 This is how your custom_components directory should be:
 ```bash

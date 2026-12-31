@@ -1,6 +1,6 @@
 [project]
 name = "home-assistant-omnik-inverter"
-version = "4.0.0"
+version = "0.0.0"
 description = "Read data from your Omnik Inverter using home assistant."
 authors = [{ name = "Robbin Janssen", email = "robbinjanssen@gmail.com" }]
 license = "MIT"
