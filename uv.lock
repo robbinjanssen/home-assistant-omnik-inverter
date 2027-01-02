@@ -7,6 +7,7 @@ resolution-markers = [
 ]
 
 [manifest]
+constraints = [{ name = "habluetooth", specifier = "<8" }]
 overrides = [{ name = "pillow", specifier = "==13.0.0" }]
 
 [[package]]

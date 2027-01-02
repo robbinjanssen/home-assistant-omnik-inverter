@@ -22,6 +22,10 @@ dev = [
 [tool.uv]
 # This repository is a Home Assistant integration, not a Python package.
 package = false
+# The test plugin of Home Assistant patches habluetooth.util.recover_adapter,
+# which habluetooth 8 and later no longer have. Home Assistant itself pins
+# habluetooth 7, so the lock file maintenance must not go past it.
+constraint-dependencies = ["habluetooth<8"]
 # Home Assistant 2026.10 pins Pillow 12.3.0, which has known vulnerabilities.
 # Remove this once the test package uses Home Assistant 2026.12 or newer.
 override-dependencies = ["pillow==13.0.0"]
